@@ -1,0 +1,78 @@
+{
+  "trace_id": "3fe3d7db-f7a3-4582-9aaa-2ef97418160f",
+  "name": "nl2sql_query",
+  "input": {
+    "user_query": "How many patients are registered?"
+  },
+  "spans": [
+    {
+      "name": "intent_router",
+      "input": {
+        "query": "How many patients are registered?"
+      },
+      "output": {
+        "intent": "data_query",
+        "entities": [
+          "patients"
+        ],
+        "confidence": 0.95
+      },
+      "latency_ms": 2225.87,
+      "tokens_used": 0,
+      "timestamp": "2026-05-02T07:06:45.350464"
+    },
+    {
+      "name": "sql_generator_attempt_1",
+      "input": {
+        "query": "How many patients are registered?",
+        "previous_error": null
+      },
+      "output": {
+        "sql": "SELECT COUNT(*) AS total_patients FROM patients"
+      },
+      "latency_ms": 1143.96,
+      "tokens_used": 0,
+      "timestamp": "2026-05-02T07:06:46.494983"
+    },
+    {
+      "name": "query_executor_attempt_1",
+      "input": {
+        "sql": "SELECT COUNT(*) AS total_patients FROM patients"
+      },
+      "output": {
+        "success": true,
+        "row_count": 1,
+        "error": null
+      },
+      "latency_ms": 62.77,
+      "tokens_used": 0,
+      "timestamp": "2026-05-02T07:06:46.594320"
+    },
+    {
+      "name": "result_interpreter",
+      "input": {
+        "query": "How many patients are registered?",
+        "row_count": 1
+      },
+      "output": {
+        "chart_type": "table",
+        "title": "Total Registered Patients",
+        "insight": "There are 50,000 patients registered in the hospital system. This represents the complete patient database across all departments and service lines."
+      },
+      "latency_ms": 2490.8,
+      "tokens_used": 0,
+      "timestamp": "2026-05-02T07:06:49.085681"
+    }
+  ],
+  "started_at": "2026-05-02T07:06:43.124354",
+  "total_tokens": 0,
+  "status": "success",
+  "output": {
+    "success": true,
+    "sql": "SELECT COUNT(*) AS total_patients FROM patients",
+    "rows": 1,
+    "chart_type": "table"
+  },
+  "ended_at": "2026-05-02T07:06:49.086135",
+  "total_latency_ms": 5923.4
+}

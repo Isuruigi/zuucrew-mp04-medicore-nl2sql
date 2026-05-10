@@ -1,0 +1,80 @@
+{
+  "trace_id": "1b95a1a0-ee8b-482a-94a7-97d52aaa843f",
+  "name": "nl2sql_query",
+  "input": {
+    "user_query": "What are the top 5 revenue-generating departments?"
+  },
+  "spans": [
+    {
+      "name": "intent_router",
+      "input": {
+        "query": "What are the top 5 revenue-generating departments?"
+      },
+      "output": {
+        "intent": "data_query",
+        "entities": [
+          "departments",
+          "billing_invoices",
+          "admissions"
+        ],
+        "confidence": 0.85
+      },
+      "latency_ms": 1417.61,
+      "tokens_used": 0,
+      "timestamp": "2026-05-02T07:07:02.475386"
+    },
+    {
+      "name": "sql_generator_attempt_1",
+      "input": {
+        "query": "What are the top 5 revenue-generating departments?",
+        "previous_error": null
+      },
+      "output": {
+        "sql": "SELECT \n  d.department_id,\n  d.department_name,\n  SUM(bi.net_amount) as total_revenue\nFROM departments d\nJOIN admissions a ON d.department_id = a.department_id\nJOIN billing_invoices bi ON a.admission_id = bi.admission_id\nGROUP BY d.department_id, d.department_name\nORDER BY total_revenue DESC\nLIMIT 5"
+      },
+      "latency_ms": 1263.85,
+      "tokens_used": 0,
+      "timestamp": "2026-05-02T07:07:03.739670"
+    },
+    {
+      "name": "query_executor_attempt_1",
+      "input": {
+        "sql": "SELECT \n  d.department_id,\n  d.department_name,\n  SUM(bi.net_amount) as total_revenue\nFROM departments d\nJOIN admissions a ON d.department_id = a.department_id\nJOIN billing_invoices bi ON a.admission_id = bi.admission_id\nGROUP BY d.department_id, d.department_name\nORDER BY total_revenue DESC\nLIMIT 5"
+      },
+      "output": {
+        "success": true,
+        "row_count": 5,
+        "error": null
+      },
+      "latency_ms": 100.66,
+      "tokens_used": 0,
+      "timestamp": "2026-05-02T07:07:03.864956"
+    },
+    {
+      "name": "result_interpreter",
+      "input": {
+        "query": "What are the top 5 revenue-generating departments?",
+        "row_count": 5
+      },
+      "output": {
+        "chart_type": "bar",
+        "title": "Top 5 Revenue-Generating Departments",
+        "insight": "Anesthesiology leads revenue generation at LKR 326.5M, followed by Orthopedics (LKR 282.6M) and ENT (LKR 271.7M). The top five departments collectively account for LKR 1.4B in revenue, with Anesthesiology exceeding the fifth-ranked Pulmonology by LKR 72.9M (29% higher)."
+      },
+      "latency_ms": 3033.6,
+      "tokens_used": 0,
+      "timestamp": "2026-05-02T07:07:06.900243"
+    }
+  ],
+  "started_at": "2026-05-02T07:07:01.057320",
+  "total_tokens": 0,
+  "status": "success",
+  "output": {
+    "success": true,
+    "sql": "SELECT \n  d.department_id,\n  d.department_name,\n  SUM(bi.net_amount) as total_revenue\nFROM departments d\nJOIN admissions a ON d.department_id = a.department_id\nJOIN billing_invoices bi ON a.admission_id = bi.admission_id\nGROUP BY d.department_id, d.department_name\nORDER BY total_revenue DESC\nLIMIT 5",
+    "rows": 5,
+    "chart_type": "bar"
+  },
+  "ended_at": "2026-05-02T07:07:06.900513",
+  "total_latency_ms": 5815.72
+}

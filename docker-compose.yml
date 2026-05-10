@@ -1,0 +1,63 @@
+networks:
+  medicore-network:
+    driver: bridge
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: medicore_postgres
+    environment:
+      POSTGRES_DB: medicore
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: medicore2024
+    volumes:
+      - ./db/medicore_data.sql:/docker-entrypoint-initdb.d/01_medicore_data.sql
+      - ./db/migrations/001_read_only_user.sql:/docker-entrypoint-initdb.d/02_read_only_user.sql
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - medicore-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d medicore"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: medicore_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - medicore-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: medicore_app
+    env_file: .env
+    ports:
+      - "8501:8501"
+    networks:
+      - medicore-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./logs:/app/logs
+      - ./traces:/app/traces
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

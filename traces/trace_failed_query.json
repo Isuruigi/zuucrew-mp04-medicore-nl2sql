@@ -1,0 +1,30 @@
+{
+  "trace_id": "c74bfaea-90bc-4d44-ad27-094804b8e6b9",
+  "name": "nl2sql_query",
+  "input": {
+    "user_query": "DELETE all appointments from 2022"
+  },
+  "spans": [
+    {
+      "name": "intent_router",
+      "input": {
+        "query": "DELETE all appointments from 2022"
+      },
+      "output": {
+        "intent": "dangerous",
+        "message": "This request has been blocked for safety reasons. Queries that delete, modify, or bulk-export patient information are not permitted through this interface."
+      },
+      "latency_ms": 1547.0,
+      "tokens_used": 0,
+      "timestamp": "2026-05-02T07:07:28.091888"
+    }
+  ],
+  "started_at": "2026-05-02T07:07:26.544601",
+  "total_tokens": 0,
+  "status": "error",
+  "output": {
+    "status": "dangerous"
+  },
+  "ended_at": "2026-05-02T07:07:28.092232",
+  "total_latency_ms": 1547.0
+}

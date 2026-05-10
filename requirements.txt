@@ -1,0 +1,24 @@
+# Assignment tier
+anthropic>=0.40.0
+psycopg2-binary>=2.9.9
+sqlparse>=0.5.0
+plotly>=5.22.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+streamlit>=1.35.0
+langfuse>=2.35.0,<3.0.0
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+pandas>=2.2.0
+
+# Production additions
+redis>=5.0.0
+asyncpg>=0.29.0
+python-jose[cryptography]>=3.3.0
+passlib>=1.7.4
+bcrypt>=4.1.0
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+
+# Report generation
+reportlab>=4.0.0
